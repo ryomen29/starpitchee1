@@ -15,7 +15,7 @@ onMounted(() => {
     if (!entry.isIntersecting) return
     observer.disconnect()
     const original = valueElement.dataset.value
-    const suffix = original.endsWith('M') ? 'M' : original.endsWith('K') ? 'K' : ''
+    const suffix = original.endsWith('M') ? 'M' : original.endsWith('K') ? 'K' : original.includes(',') ? '' : ''
     const decimalMatch = original.match(/^[0-9]+(?:\.([0-9]+))?/)
     const decimals = decimalMatch?.[1]?.length || 0
     const target = Number(original.replace(/[^0-9.]/g, ''))

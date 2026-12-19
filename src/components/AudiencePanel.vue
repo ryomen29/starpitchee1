@@ -5,7 +5,7 @@ import { ageDistribution } from '../data'
   <article class="panel audience-panel">
     <div class="panel-heading">
       <div><span class="eyebrow">AUDIENCE PROFILE</span><h3>Who’s watching</h3></div>
-      <span class="period">Instagram · 30 days</span>
+      <span class="period">Instagram · Nov 16–Dec 15</span>
     </div>
     <div class="audience-summary">
       <div class="donut"><div><strong>96.1%</strong><small>United States</small></div></div>

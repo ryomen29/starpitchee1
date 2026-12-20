@@ -4,6 +4,7 @@ import MetricCard from './components/MetricCard.vue'
 import AudiencePanel from './components/AudiencePanel.vue'
 import { metrics, engagement, socials, profileStats } from './data'
 import heroPhoto from '../img/starpitchee.jpeg'
+import artistPortrait from '../img/sp.png'
 
 const heroVisual = ref(null)
 const partnershipType = ref('')
@@ -16,6 +17,14 @@ const aboutTikTokLoaded = ref(false)
 const showTikTokInvitation = ref(false)
 const heroArtistImage = heroPhoto
 const aboutVideoCover = 'https://p16-common-sign.tiktokcdn.com/tos-useast8-p-0068-tx2/oMDUcEeAFIo25FkEAVCfbsQuLvwoBRAXaqIqAE~tplv-tiktokx-origin.image?dr=14575&x-expires=1797865200&x-signature=gB7kAzTeGHgXv472Cy08cP%2FYPLc%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=my2'
+const featuredTrack = {
+  title: 'For a Long Time',
+  artist: 'Star Pitchee',
+  cover: 'https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0227c2fb47175ddbacf1f6a1d8',
+  spotify: 'https://open.spotify.com/track/4YSo1h1dr062gmgqBMprwg',
+  youtube: 'https://www.youtube.com/shorts/gWtI4_yUrY4',
+  description: 'One of Star Pitchee’s top Spotify picks, “For a Long Time” is a polished 4:43 release that puts his expressive voice and unmistakable artist identity front and center.'
+}
 const form = ref({
   name: '',
   company: '',
@@ -240,55 +249,94 @@ onBeforeUnmount(() => {
 
   <main id="top">
     <section class="hero section-wrap" data-hero>
+      <span class="eyebrow hero-eyebrow">OFFICIAL ELECTRONIC PRESS KIT · 2026</span>
+      <div ref="heroVisual" class="hero-visual hero-composition" @pointermove="handleHeroPointer" @pointerleave="resetHeroPointer">
+        <div class="hero-artist-name" aria-label="Starpitchee">STARPITCHEE</div>
+        <div class="hero-portrait">
+          <img :src="artistPortrait" alt="Starpitchee black-and-white portrait" loading="eager" @error="onImageError">
+          <div class="image-placeholder hero-placeholder"><span>★</span><b>STAR PITCHEE</b><small>OFFICIAL ARTIST MEDIA</small></div>
+        </div>
+        <div class="hero-slogan" aria-label="Made to entertain">
+          <span>MADE TO</span>
+          <b>ENTERTAIN</b>
+        </div>
+        <div class="hero-identity"><span>I AM STAR</span> <em>STAR</em></div>
+      </div>
       <div class="hero-copy">
-        <span class="eyebrow hero-eyebrow">OFFICIAL ELECTRONIC PRESS KIT · 2026</span>
-        <h1><span class="hero-i-am">I AM</span><em>STAR STAR.</em></h1>
         <p class="hero-lede">Music. Comedy. <strong>Unfiltered personality.</strong></p>
         <p class="hero-bio">Starpitchee brings an expressive, high-energy presence to music and entertainment—creating memorable moments with comedy, performance and a distinctly original voice.</p>
         <a class="button" href="#contact"><span>LET’S COLLABORATE</span><b>↗</b></a>
-      </div>
-      <div ref="heroVisual" class="hero-visual" @pointermove="handleHeroPointer" @pointerleave="resetHeroPointer">
-        <span class="hero-orbit" aria-hidden="true">★</span>
-        <div class="portrait-frame">
-          <img :src="heroArtistImage" alt="Starpitchee official profile photograph" loading="eager" @error="onImageError">
-          <div class="image-placeholder hero-placeholder"><span>★</span><b>STAR PITCHEE</b><small>OFFICIAL ARTIST MEDIA</small></div>
-        </div>
-        <span class="vertical-note">ARTIST · COMEDY · ENTERTAINER · STAR</span>
       </div>
     </section>
 
     <div class="ticker" aria-label="Starpitchee brand statement"><span>COMEDY ✳ CULTURE ✳ MUSIC ✳ ENTERTAINMENT ✳ STAR POWER ✳ COMEDY ✳ CULTURE ✳ MUSIC ✳ ENTERTAINMENT ✳</span></div>
 
-    <section id="about" class="about section-wrap" data-reveal>
-      <div class="about-heading" data-reveal>
+    <section id="about" class="about artist-epk section-wrap" data-reveal>
+      <div class="about-section-heading" data-reveal>
         <span class="eyebrow">01 / THE ARTIST & CREATOR</span>
-        <h2>MADE TO<br><em>ENTERTAIN.</em></h2>
+        <h2>ARTIST<br><em>PROFILE.</em></h2>
       </div>
-      <div class="about-video" data-reveal>
-        <iframe
-          v-if="aboutTikTokLoaded"
-          ref="aboutTikTokIframe"
-          src="https://www.tiktok.com/player/v1/7699645519638940959?embed_from=oembed&music_info=1&description=1&autoplay=0&loop=0"
-          title="Official Starpitchee TikTok video 7699645519638940959"
-          loading="lazy"
-          allow="autoplay; fullscreen; picture-in-picture"
-          referrerpolicy="strict-origin-when-cross-origin"
-        ></iframe>
-        <button v-else type="button" class="about-video-thumbnail" aria-label="Play Starpitchee TikTok video 7699645519638940959" @click="playAboutTikTok">
-          <img :src="aboutVideoCover" alt="Official cover for Starpitchee TikTok video 7699645519638940959" loading="eager" @error="onImageError">
-          <span class="about-play-mark" aria-hidden="true">▶</span>
-        </button>
-        <div v-if="showTikTokInvitation" class="tiktok-invitation" role="dialog" aria-label="Follow Starpitchee on TikTok">
-          <span class="invitation-eyebrow">ENJOYED THE SHOW?</span>
-          <h3>Want to see more of Starpitchee?</h3>
-          <div class="invitation-actions">
-            <button type="button" class="invitation-primary" @click="openTikTokProfile">YES, TAKE ME TO TIKTOK ↗</button>
-            <button type="button" class="invitation-secondary" @click="dismissTikTokInvitation">MAYBE LATER</button>
+
+      <div class="artist-profile-grid">
+        <article class="artist-bio" data-reveal>
+          <span class="eyebrow">ARTIST PROFILE</span>
+          <p>Meet <strong>STAR PITCHEE</strong>, also known as <b>“I AM STAR STAR.”</b> A bold, high-energy music artist and entertainer whose comedy-led personality is the center of every memorable moment. His presence spans short-form video, live performance and official music releases.</p>
+        </article>
+        <article class="artist-highlights" data-reveal>
+          <span class="eyebrow">CREATOR HIGHLIGHTS</span>
+          <div class="highlight-grid">
+            <div v-for="item in profileStats" :key="item.platform">
+              <strong>{{ item.value }}</strong>
+              <span>{{ item.platform }}</span>
+              <small>{{ item.label }}</small>
+            </div>
           </div>
-        </div>
-        <a href="https://www.tiktok.com/@starpitchee/video/7699645519638940959" target="_blank" rel="noreferrer">Watch on TikTok ↗</a>
+        </article>
       </div>
-      <p class="about-copy" data-reveal>Meet <strong>STAR PITCHEE</strong>, also known as <b>“I AM STAR STAR.”</b> A bold, high-energy music artist and entertainer whose comedy-led personality is the center of every memorable moment. His presence spans short-form video, live performance and official music releases.</p>
+
+      <div class="artist-media-grid">
+        <article class="about-video" data-reveal>
+          <iframe
+            v-if="aboutTikTokLoaded"
+            ref="aboutTikTokIframe"
+            src="https://www.tiktok.com/player/v1/7699645519638940959?embed_from=oembed&music_info=1&description=1&autoplay=0&loop=0"
+            title="Official Starpitchee TikTok video 7699645519638940959"
+            loading="lazy"
+            allow="autoplay; fullscreen; picture-in-picture"
+            referrerpolicy="strict-origin-when-cross-origin"
+          ></iframe>
+          <button v-else type="button" class="about-video-thumbnail" aria-label="Play Starpitchee TikTok video 7699645519638940959" @click="playAboutTikTok">
+            <img :src="aboutVideoCover" alt="Official cover for Starpitchee TikTok video 7699645519638940959" loading="eager" @error="onImageError">
+            <span class="about-play-mark" aria-hidden="true">▶</span>
+          </button>
+          <div v-if="showTikTokInvitation" class="tiktok-invitation" role="dialog" aria-label="Follow Starpitchee on TikTok">
+            <span class="invitation-eyebrow">ENJOYED THE SHOW?</span>
+            <h3>Want to see more of Starpitchee?</h3>
+            <div class="invitation-actions">
+              <button type="button" class="invitation-primary" @click="openTikTokProfile">YES, TAKE ME TO TIKTOK ↗</button>
+              <button type="button" class="invitation-secondary" @click="dismissTikTokInvitation">MAYBE LATER</button>
+            </div>
+          </div>
+          <a href="https://www.tiktok.com/@starpitchee/video/7699645519638940959" target="_blank" rel="noreferrer">Watch on TikTok ↗</a>
+        </article>
+
+        <article class="featured-track" data-reveal>
+          <span class="featured-track-label">FEATURED TRACK · SPOTIFY TOP PICK</span>
+          <div class="featured-track-art">
+            <img :src="featuredTrack.cover" :alt="`${featuredTrack.title} official cover artwork`" loading="lazy" @error="onImageError">
+            <span aria-hidden="true">▶</span>
+          </div>
+          <div class="featured-track-copy">
+            <span class="eyebrow">{{ featuredTrack.artist }}</span>
+            <h3>{{ featuredTrack.title }}</h3>
+            <p>{{ featuredTrack.description }}</p>
+            <div class="featured-track-actions">
+              <a :href="featuredTrack.spotify" target="_blank" rel="noreferrer">LISTEN ON SPOTIFY ↗</a>
+              <a :href="featuredTrack.youtube" target="_blank" rel="noreferrer">YOUTUBE LIVE MIC ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
     </section>
 
     <section id="numbers" class="analytics-section section-wrap" data-reveal>
@@ -395,7 +443,6 @@ onBeforeUnmount(() => {
           <i>Listen now ↗</i>
         </a>
       </div>
-      <a class="merch-button" href="https://starpitchee.shop" target="_blank" rel="noreferrer"><span>SHOP OFFICIAL MERCH</span><b>↗</b></a>
     </section>
 
     <section id="partnerships" class="partnership-section section-wrap" data-reveal>

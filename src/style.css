@@ -1217,6 +1217,58 @@ footer a { color: #cbd4df; text-decoration: none; }
   .hero-identity { bottom: 2px; font-size: clamp(18px,5.8vw,24px); }
 }
 
+@media(max-width:760px) {
+  .hero-slogan {
+    left: 50%;
+    top: 18%;
+    width: 94%;
+    max-width: 340px;
+    transform: translate(-50%, -50%);
+    display: flex;
+    justify-content: center;
+    grid-template-columns: none;
+    gap: clamp(5px, 1.8vw, 8px);
+  }
+  .hero-slogan span,
+  .hero-slogan b {
+    flex: 0 0 auto;
+    font-size: clamp(15px, 4.6vw, 19px);
+    line-height: 1;
+    letter-spacing: -.045em;
+    white-space: nowrap;
+  }
+  .hero-slogan span {
+    justify-self: auto;
+    padding-right: 0;
+  }
+  .hero-slogan b {
+    grid-column: auto;
+    justify-self: auto;
+    padding-left: 0;
+  }
+}
+
+@media(max-width:480px) {
+  .hero-slogan {
+    top: 18%;
+    width: 92%;
+  }
+  .hero-slogan span,
+  .hero-slogan b {
+    font-size: clamp(15px, 4.5vw, 18px);
+  }
+}
+
+@media(max-width:340px) {
+  .hero-slogan {
+    width: 94%;
+  }
+  .hero-slogan span,
+  .hero-slogan b {
+    font-size: 15px;
+  }
+}
+
 @media(prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }

@@ -7,6 +7,7 @@ import heroPhoto from '../img/starpitchee.jpeg'
 import artistPortrait from '../img/sp.png'
 
 const heroVisual = ref(null)
+const mobileMenuOpen = ref(false)
 const partnershipType = ref('')
 const formErrors = ref({})
 const formStatus = ref('')
@@ -149,6 +150,14 @@ function resetHeroPointer() {
   heroVisual.value.style.setProperty('--pointer-y', '0px')
 }
 
+function toggleMobileMenu() {
+  mobileMenuOpen.value = !mobileMenuOpen.value
+}
+
+function closeMobileMenu() {
+  mobileMenuOpen.value = false
+}
+
 function playTikTok(videoId) {
   activeTikTokPlayer.value = videoId
 }
@@ -245,12 +254,15 @@ onBeforeUnmount(() => {
 <template>
   <header class="site-header">
     <a class="wordmark" href="#top"><span>★</span> STARPITCHEE</a>
-    <nav aria-label="Primary navigation">
-      <a href="#about">ABOUT</a>
-      <a href="#numbers">INSIGHTS</a>
-      <a href="#content">CONTENT</a>
-      <a href="#partnerships">PARTNERSHIPS</a>
-      <a href="#contact">CONTACT</a>
+    <button class="menu-toggle" type="button" :aria-expanded="mobileMenuOpen" aria-controls="primary-navigation" :aria-label="mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'" @click="toggleMobileMenu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="primary-navigation" :class="{ 'is-open': mobileMenuOpen }" aria-label="Primary navigation">
+      <a href="#about" @click="closeMobileMenu">ABOUT</a>
+      <a href="#numbers" @click="closeMobileMenu">INSIGHTS</a>
+      <a href="#content" @click="closeMobileMenu">CONTENT</a>
+      <a href="#partnerships" @click="closeMobileMenu">PARTNERSHIPS</a>
+      <a href="#contact" @click="closeMobileMenu">CONTACT</a>
     </nav>
   </header>
 
